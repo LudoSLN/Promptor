@@ -1,9 +1,9 @@
 export const AI_PROVIDERS = {
   claude: {
     id: 'claude',
-    name: 'Claude 4.6 Sonnet',
+    name: 'Claude Sonnet 5.5',
     company: 'Anthropic',
-    model: 'claude-sonnet-4-6',
+    model: 'claude-sonnet-5-5',
     color: '#d97706',
     icon: '🟠',
     apiUrl: 'https://api.anthropic.com/v1/messages',
@@ -279,8 +279,10 @@ export async function callAI(messages, provider, apiKey, onChunk) {
         model: config.model,
         system: systemMsg?.content || '',
         messages: nonSystemMsgs,
-        max_tokens: 8192,
-        temperature: 0.7,
+        // La réflexion du modèle compte dans max_tokens : on garde de la marge.
+        max_tokens: 16000,
+        // Sonnet 5.5 refuse temperature ; « low » garde un chat réactif.
+        output_config: { effort: 'low' },
         stream: true,
       }),
     });
